@@ -1,0 +1,41 @@
+---
+const { name, url, uptime, isUp, sslDays, id } = Astro.props;
+
+const statusColor = isUp ? "bg-emerald-500" : "bg-rose-500";
+const statusText = isUp ? "Operativo" : "Caído";
+---
+
+<a
+  href={`/project/${id}`}
+  class="block rounded-xl border border-slate-800 bg-slate-900 p-6 transition-all hover:border-slate-700"
+>
+  <div class="mb-4 flex items-start justify-between">
+    <div>
+      <h3 class="text-lg font-semibold">{name}</h3>
+      <p class="text-xs text-slate-500 hover:underline">{url}</p>
+    </div>
+    <div
+      class={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium ${isUp ? "bg-emerald-500/10 text-emerald-400" : "bg-rose-500/10 text-rose-400"}`}
+    >
+      <span class={`w-2 h-2 rounded-full ${statusColor} animate-pulse`}></span>
+      {statusText}
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-2 gap-4">
+    <div class="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
+      <p class="text-[10px] tracking-wider text-slate-500 uppercase">
+        Uptime (24h)
+      </p>
+      <p class="font-mono text-xl">{uptime}%</p>
+    </div>
+    <div class="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
+      <p class="text-[10px] tracking-wider text-slate-500 uppercase">
+        SSL Expira
+      </p>
+      <p class={`text-xl font-mono ${sslDays < 7 ? "text-amber-400" : ""}`}>
+        {sslDays} días
+      </p>
+    </div>
+  </div>
+</a>

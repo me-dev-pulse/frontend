@@ -1,0 +1,33 @@
+---
+import type { LatencyResponse } from "@/types";
+
+interface Props {
+  checks: LatencyResponse[];
+}
+
+const { checks } = Astro.props;
+---
+
+<div class="grid h-8 grid-cols-60 items-end gap-1">
+  {
+    Array.from({ length: 60 - checks.length }).map((_, i) => (
+      <div class="h-full rounded-sm bg-slate-800" />
+    ))
+  }
+  {
+    checks
+      .reverse()
+      .map((check: any) => (
+        <div
+          class={`h-full cursor-help rounded-sm transition-all hover:scale-125 ${check.is_up ? "bg-emerald-500" : "bg-rose-500"}`}
+          title={`${new Date(check.created_at).toLocaleString()}: ${check.latency_ms}ms`}
+        />
+      ))
+  }
+</div>
+<div
+  class="mt-2 flex justify-between text-[10px] tracking-wider text-slate-500 uppercase"
+>
+  <span>Hace 1 hora</span>
+  <span>Ahora</span>
+</div>

@@ -1,7 +1,36 @@
 ---
-import Layout from '@/layouts/Layout.astro';
+import Layout from "@/layouts/Layout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+
+const response = await fetch("http://localhost:3000/api/projects");
+const projects = await response.json();
 ---
 
-<Layout>
-	<h1>Dev Pulse</h1>
+<Layout title="Dashboard">
+  <header class="mb-8 flex items-center justify-between">
+    <div>
+      <h2 class="text-3xl font-bold">Resumen de Servicios</h2>
+      <p class="text-slate-500">Estado de tus proyectos en tiempo real</p>
+    </div>
+    <button
+      class="rounded-lg bg-emerald-500 px-6 py-2 font-bold text-slate-950 transition-colors hover:bg-emerald-600"
+    >
+      + Añadir Proyecto
+    </button>
+  </header>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.map((p: any) => (
+        <ProjectCard
+          name={p.name}
+          url={p.url}
+          uptime={p.uptime_24h.toFixed(2)}
+          isUp={p.current_status}
+          sslDays={p.ssl_expiry_days}
+          id={p.id}
+        />
+      ))
+    }
+  </div>
 </Layout>
